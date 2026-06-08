@@ -1,0 +1,23 @@
+# 示例：仅推理 — 《命名的时刻》导览（已有微调权重）
+
+project_id: gravity_field
+type: inference_only
+model: cosyvoice3
+
+dirs:
+  synthesis: synthesis
+  output: /222042021/hehongkai/tts_personalization/local_exp/gravity_field/output
+
+# 复用 principal 训练产物
+work_dir: /222042021/hehongkai/tts_personalization/cosyvoice3_principal_work
+merged_dir: /222042021/hehongkai/tts_personalization/cosyvoice3_principal_work/cosyvoice3_infer_merged
+prompt_wav: /222042021/hehongkai/tts_personalization/audios/split_chunks/chunk_14.wav
+instruct: "You are a helpful assistant.<|endofprompt|>"
+
+# 合成文本（可改为 text_segments 根目录以递归批量各 age/variant）
+synthesis_lines_dir: /222042021/hehongkai/tts_personalization/local_exp/gravity_field/text_segments/6_to_12/full
+
+infer:
+  skip_merge: true
+  no_text_split: true
+  output_subdir: wav/6_to_12/full

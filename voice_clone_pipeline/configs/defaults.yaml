@@ -1,0 +1,17 @@
+# 机器级默认路径（可被环境变量或 project.yaml 覆盖）
+
+cosyvoice_root: /222042021/hehongkai/tts_personalization/cosyVoice
+principal_sft_dir: ${cosyvoice_root}/examples/principal_sft
+
+# GPT-SoVITS（占位模型，可选）
+gpt_sovits_root: /222042021/hehongkai/GPT-SoVITS
+
+# 预训练权重目录
+pretrained:
+  cosyvoice3: ${cosyvoice_root}/pretrained_models/Fun-CosyVoice3-0.5B
+
+# Python 解释器（训练/推理子进程）
+python: /222042021/hehongkai/venv/bin/python
+
+# 默认 GPU
+cuda_visible_devices: "0"

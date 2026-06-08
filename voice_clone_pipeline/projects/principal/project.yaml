@@ -1,0 +1,45 @@
+# 示例：校长音色 — 完整克隆流程
+# 训练数据默认仍在仓库 audios/split_chunks，可按需改为 projects/principal/raw_audio
+
+project_id: principal
+type: voice_clone
+model: cosyvoice3
+speaker_id: PRINCIPAL
+
+dirs:
+  raw_audio: raw_audio
+  work: work
+  artifacts: artifacts
+  synthesis: synthesis
+  output: output
+  logs: logs
+
+# 数据集校验（覆盖 models/cosyvoice3.yaml 中 validate）
+validate:
+  min_duration_sec: 0.5         # split_chunks 含极短句
+  max_duration_sec: 60.0
+  fail_on_sample_rate: false      # 原始 44.1kHz，prepare 会 resample 到 24k
+  strict_pairs: false           # 历史数据个别坏样本
+  exclude_utts: [chunk_20]      # 空 txt，训练时已排除
+
+# 指向现有数据（绝对路径，便于过渡期不改文件位置）
+raw_audio_dir: /222042021/hehongkai/tts_personalization/audios/split_chunks
+work_dir: /222042021/hehongkai/tts_personalization/cosyvoice3_principal_work
+merged_dir: /222042021/hehongkai/tts_personalization/cosyvoice3_principal_work/cosyvoice3_infer_merged
+
+prompt_wav: /222042021/hehongkai/tts_personalization/audios/split_chunks/chunk_14.wav
+instruct: "You are a helpful assistant.<|endofprompt|>"
+
+train_stages:
+  - llm
+  - flow
+  - hifigan
+
+merge:
+  use_pretrained_hift: true
+  llm_ckpt: epoch_1_whole
+  flow_ckpt: epoch_99_whole
+
+infer:
+  skip_merge: true
+  no_text_split: false

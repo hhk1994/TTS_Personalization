@@ -1,0 +1,28 @@
+# 运行时产物
+**/output/
+**/work/
+**/artifacts/
+**/logs/
+**/*.wav
+**/*.pt
+**/*.ckpt
+**/*.pth
+
+# 训练数据音频（项目配置与文本保留）
+**/raw_audio/*.wav
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+
+# 临时
+.DS_Store
+*_test_cv3/
+*_test_gsv/

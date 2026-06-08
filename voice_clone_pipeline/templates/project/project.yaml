@@ -1,0 +1,35 @@
+# 新项目配置 — init_project.sh 会写入 project_id 与 model
+
+project_id: CHANGE_ME
+type: voice_clone          # voice_clone | inference_only
+model: CHANGE_MODEL        # cosyvoice3 | gpt_sovits
+
+speaker_id: SPEAKER01
+
+dirs:
+  raw_audio: raw_audio
+  work: work
+  artifacts: artifacts
+  synthesis: synthesis
+  output: output
+  logs: logs
+
+validate:
+  expected_sample_rate: 24000
+  min_duration_sec: 1.0
+  max_duration_sec: 30.0
+  strict_pairs: true
+
+prompt_wav: raw_audio/reference.wav
+
+# CosyVoice3 使用（model: cosyvoice3）
+instruct: "You are a helpful assistant.<|endofprompt|>"
+
+# 训练阶段（也可在 models/<model>.yaml 中默认；此处可覆盖）
+# cosyvoice3: [llm, flow, hifigan]
+# gpt_sovits:  [s1, s2]
+
+# inference_only 示例:
+# type: inference_only
+# merged_dir: /path/to/merged
+# prompt_wav: /path/to/reference.wav

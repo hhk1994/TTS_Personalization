@@ -1,0 +1,10 @@
+# 各项目运行时产物
+*/work/
+*/artifacts/
+*/output/
+*/logs/
+*/raw_audio/*.wav
+
+# 保留配置与模板说明
+!*/project.yaml
+!*/README.md

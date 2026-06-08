@@ -1,0 +1,20 @@
+# 新模型后端配置模板 — 复制为 configs/models/<your_model>.yaml
+# 实现步骤见 docs/ADDING_MODEL.md
+
+model_id: your_model_id
+adapter: your_model_id
+status: ready   # ready | stub
+sample_rate: 24000
+default_instruct: ""
+
+train_stages: []
+
+validate:
+  expected_sample_rate: 24000
+  min_duration_sec: 1.0
+  max_duration_sec: 30.0
+
+prepare: {}
+train: {}
+merge: {}
+infer: {}

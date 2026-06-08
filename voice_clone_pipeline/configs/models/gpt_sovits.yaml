@@ -1,0 +1,53 @@
+# GPT-SoVITS v2 模型后端（需克隆上游仓库并下载预训练）
+
+model_id: gpt_sovits
+adapter: gpt_sovits
+status: ready
+
+gpt_sovits_root: ${gpt_sovits_root}
+
+sample_rate: 32000
+default_instruct: ""
+
+train_stages:
+  - s1
+  - s2
+
+pretrained:
+  bert: GPT_SoVITS/pretrained_models/chinese-roberta-wwm-ext-large
+  cnhubert: GPT_SoVITS/pretrained_models/chinese-hubert-base
+  s2G: GPT_SoVITS/pretrained_models/gsv-v2final-pretrained/s2G2333k.pth
+  s2D: GPT_SoVITS/pretrained_models/gsv-v2final-pretrained/s2D2333k.pth
+  s1: GPT_SoVITS/pretrained_models/gsv-v2final-pretrained/s1bert25hz-5kh-longer-epoch=12-step=369668.ckpt
+
+validate:
+  expected_sample_rate: 32000
+  min_duration_sec: 3.0
+  max_duration_sec: 15.0
+  fail_on_sample_rate: false
+
+prepare:
+  exp_subdir: logs
+  language: zh
+  version: v2
+  is_half: true
+
+train:
+  version: v2
+  s1_config_template: s1longer-v2.yaml
+  batch_size: 4
+  epochs: 20
+  gpt_weights_dir: GPT_weights_v2
+  sovits_weights_dir: SoVITS_weights_v2
+  s1:
+    save_every_n_epoch: 1
+    if_save_every_weights: true
+  s2:
+    save_every_epoch: 1
+    if_save_every_weights: true
+
+merge: {}
+
+infer:
+  ref_language: 中文
+  target_language: 中文

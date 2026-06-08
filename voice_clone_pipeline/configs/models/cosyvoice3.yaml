@@ -1,0 +1,65 @@
+# CosyVoice3 模型后端配置
+
+model_id: cosyvoice3
+adapter: cosyvoice3  # registry 中的简称，实现类见 pipeline/adapters/cosyvoice3/
+
+sample_rate: 24000
+default_instruct: "You are a helpful assistant.<|endofprompt|>"
+
+# 训练子模块（对应 run_finetune.sh）
+train_stages:
+  - llm
+  - flow
+  - hifigan
+
+validate:
+  expected_sample_rate: 24000
+  min_duration_sec: 1.0
+  max_duration_sec: 30.0
+  min_pairs: 1
+  strict_pairs: true
+  fail_on_sample_rate: false   # 原始音频可为 16k/44.1k，prepare 会 resample；严格项目可改 true
+  fail_on_duration: true
+  allow_orphan_txt: false
+
+prepare:
+  spk_id: SPEAKER01
+  dev_ratio: 0.05
+  utts_per_parquet: 500
+  num_processes: 4
+  strict_pairs: true
+
+train:
+  config_file: cosyvoice3_principal.yaml  # 位于 principal_sft/conf/
+  job_id: 1986
+  train_engine: torch_ddp
+  rdzv_backend: c10d
+  rdzv_endpoint: localhost:29501
+  ddp_backend: nccl
+  num_workers: 2
+  prefetch: 50
+  pin_memory: true
+  use_amp: true
+  log_to_console: true
+  qwen_pretrain_subdir: CosyVoice-BlankEN
+  exp_subdir: exp/cosyvoice3
+  tensorboard_subdir: tensorboard/cosyvoice3
+  # 续训 checkpoint（可选，project.yaml 中 checkpoints 优先）
+  # stages:
+  #   flow:
+  #     checkpoint: /path/to/epoch_10_whole.pt
+
+merge:
+  use_pretrained_hift: true
+  llm_ckpt: epoch_1_whole
+  flow_ckpt: epoch_99_whole
+  hifigan_ckpt: epoch_79_whole
+
+infer:
+  mode: instruct2
+  use_pretrained_hift: true
+  skip_merge_if_exists: true
+  no_text_split: false
+  # 与 merge 默认 checkpoint 一致时可省略
+  llm_ckpt: epoch_1_whole
+  flow_ckpt: epoch_99_whole
